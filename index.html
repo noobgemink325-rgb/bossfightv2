@@ -468,7 +468,7 @@ if(!window.firebase){const b='https://www.gstatic.com/firebasejs/10.12.2/firebas
 firebase.initializeApp(FB);return fbdb=firebase.database()}
 async function mkRoom(code,role){try{
 if(net.dc)try{net.dc.close()}catch(e){}net.dc=null;net.open=0;net.rm=null;net.role=role;ps('Menyambung ke server...');
-const R=(await fbInit()).ref('boss/rooms/'+code),me=role,ot=role===1?2:1,snap=await R.once('value');
+const R=(await fbInit()).ref('boss/rooms/'+code),me=role,ot=role===1?2:1,snap=await Promise.race([R.once('value'),new Promise((_,j)=>setTimeout(()=>j(Error('server tidak merespon. Cek databaseURL di konstanta FB (salin persis dari halaman Realtime Database), pastikan database sudah dibuat dan Rules mengizinkan baca-tulis')),8000))]);
 if(role===1){if(snap.child('p').exists())return 0;await R.set({p:{1:1}})}
 else{if(!snap.child('p/1').exists()){ps('Room tidak ditemukan.');return 1}if(snap.child('p/2').exists()){ps('Room penuh.');return 1}await R.child('p/2').set(1)}
 R.child('p/'+me).onDisconnect().remove();R.child('u/'+me).remove();R.child('ev/'+me).remove();
