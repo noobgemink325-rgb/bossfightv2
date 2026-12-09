@@ -40,7 +40,7 @@ canvas{image-rendering:pixelated;background:#06050e;display:block}
 <div id="ov"><h1 id="t">BOSS HUNTER</h1>
 <p id="m">Di jantung reruntuhan kuno, Iron Golem terbangun. Hanya satu ksatria yang berani menantangnya.</p>
 <p id="k">A/D atau ◀ ▶ : gerak &nbsp; Spasi : lompat<br>J : serang (Ksatria/Gojo combo 3 hit, Pemanah panah, Penyihir bola sihir)<br>K : dodge (kebal sesaat)<br>U/I : skill 1-2 &nbsp; O/P : skill 3-4 (Gojo/Sukuna)<br><span id="sk">Tebasan Gelombang • Pusaran Pedang</span><br>Di HP: pakai tombol layar</p>
-<div id="gr" style="display:flex;gap:8px;align-items:center;justify-content:center"><button id="go">MULAI</button><button id="eb">★ EVENT</button></div><div id="op"><button id="cs">KELAS: KSATRIA</button><button id="bo">LEVEL 1/5</button><button id="md">MODE: NORMAL</button><button id="ad">ADMIN: OFF</button><button id="pv">PVP ONLINE</button><input id="ai" type="password" placeholder="kode admin" autocomplete="off"></div><div id="ev"></div><div id="evp"><div id="et"></div><div id="ed"></div><div id="ef"></div><div class="pr"><button id="el">LAWAN SUKUNA</button><button id="er">TEBUS SUKUNA</button><button id="ex">TUTUP</button></div></div><div id="pp"><div id="ps">PVP ONLINE tanpa server: tukar kode lewat salin-tempel (chat).</div><div class="pr"><button id="ph">BUAT ROOM</button><button id="pg">GABUNG</button><button id="px">TUTUP</button></div><textarea id="pc" placeholder="kode"></textarea><div class="pr"><button id="pk">SALIN</button><button id="po">LANJUT</button></div></div></div>
+<div id="gr" style="display:flex;gap:8px;align-items:center;justify-content:center"><button id="go">MULAI</button><button id="eb">★ EVENT</button></div><div id="op"><button id="cs">KELAS: KSATRIA</button><button id="bo">LEVEL 1/5</button><button id="md">MODE: NORMAL</button><button id="ad">ADMIN: OFF</button><button id="pv">PVP ONLINE</button><input id="ai" type="password" placeholder="kode admin" autocomplete="off"></div><div id="ev"></div><div id="evp"><div id="et"></div><div id="ed"></div><div id="ef"></div><div class="pr"><button id="el">LAWAN SUKUNA</button><button id="er">TEBUS SUKUNA</button><button id="ex">TUTUP</button></div></div><div id="pp"><div id="ps">PVP ONLINE: BUAT ROOM lalu kirim kode 4 huruf ke teman, atau GABUNG pakai kodenya.</div><div class="pr"><button id="ph">BUAT ROOM</button><button id="pg">GABUNG</button><button id="px">TUTUP</button></div><textarea id="pc" placeholder="kode"></textarea><div class="pr"><button id="pk">SALIN</button><button id="po">LANJUT</button></div></div></div>
 <div id="ctl"><div class="g"><button class="b" data-k="l">◀</button><button class="b" data-k="r">▶</button></div>
 <div class="r"><div class="g"><button class="b sk" data-k="s1">SKILL 1</button><button class="b sk" data-k="s2">SKILL 2</button><button class="b sk" data-k="s3" style="display:none">PURPLE</button><button class="b sk" data-k="s4" style="display:none">VOID</button></div><div class="g"><button class="b" data-k="d">DODGE</button><button class="b" data-k="j">LOMPAT</button><button class="b big" data-k="a">SERANG</button></div></div></div></div>
 <script>
@@ -449,7 +449,7 @@ $('bo').onclick=()=>{nxt=-1;const a=[];for(let i=0;i<=open_;i++)a.push(i);if(evO
 $('md').onclick=()=>{hard=hard?0:1;$('md').textContent='MODE: '+(hard?'SULIT':'NORMAL');$('md').blur()};
 /* ===== PVP ONLINE (WebRTC, tukar kode manual) ===== */
 function ps(t){$('ps').textContent=t}
-function send(m){try{if(net.dc&&net.dc.readyState==='open')net.dc.send(JSON.stringify(m))}catch(e){}}
+function send(m){try{if(net.dc&&net.dc.readyState===1)net.dc.send(JSON.stringify(m))}catch(e){}}
 function pvpHit(dmg,big){if(!net.open||B.dead)return;const hx=B.x-P.f*16,hy=P.y-22;burst(hx,hy,big?14:8,'#ffd890',120,300,.35,2);snd(150,.12,'square',.07,-100);shake=big?4:2;stop=big?.06:.03;
 send({t:'h',d:M.min(60,M.max(2,M.round(dmg*.8))),r:P.f>0?1:-1})}
 function pup(dt){const o=net.rm,b=B;if(!o)return;const k=M.min(1,dt*18);b.x+=(o.x-b.x)*k;b.y+=(o.y-b.y)*k;b.f=o.f;b.hid=0;b.st='idle';b.hp=o.hp;b.fl=0;b.ph=1;if(o.dead||o.hp<=0){b.hp=0;die()}}
@@ -460,28 +460,30 @@ else if(t==='s'){m.o.vis=1;shots.push(m.o)}
 else if(t==='h'){if(state!=='play'||P.dead||B.dead)return;if(m.s){if(P.inv>0)return;P.hp-=m.d;burst(P.x,P.y-14,3,'#c4283c',60,200,.3,2);if(P.hp<=0){P.hp=0;P.dead=1;P.vy=-170;endT=1.5}}else hurtP(m.d,m.r||1)}
 else if(t==='f')P.hurt=M.max(P.hurt,m.d);
 else if(t==='go'){if(state!=='play'){net.rm=null;if(lv<6)setLv(6);ovAt=0;start()}}}
-const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
-function mkPC(){if(net.pc)try{net.pc.close()}catch(e){}const pc=new RTCPeerConnection(ICE);net.pc=pc;net.open=0;const dc=pc.createDataChannel('g',{negotiated:true,id:0});net.dc=dc;
-dc.onopen=()=>{net.open=1;net.rm=null;setLv(6);$('go').textContent='MULAI PVP';ps('TERHUBUNG! Pilih kelas, lalu salah satu tekan MULAI PVP.')};
-dc.onclose=()=>{net.open=0;ps('Koneksi terputus.');if(lv>5&&state==='play'&&!B.dead){B.hp=0;die()}};
-dc.onmessage=e=>{try{onMsg(JSON.parse(e.data))}catch(x){}};
-pc.oniceconnectionstatechange=()=>{if(pc.iceConnectionState==='failed')ps('Gagal tersambung (jaringan terlalu ketat). Coba jaringan/Wi-Fi lain.')};
-return pc}
-const waitIce=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete')r()});setTimeout(r,7000)});
-const bx=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),xb=s=>[...atob(s.replace(/-/g,'+').replace(/_/g,'/'))].map(c=>c.charCodeAt(0)),
-hx=h=>h.split(':').map(x=>parseInt(x,16)),xh=a=>a.map(x=>('0'+x.toString(16)).slice(-2).toUpperCase()).join(':');
-function ip2b(s){if(/^\d+(\.\d+){3}$/.test(s))return s.split('.').map(Number);if(!s.includes(':')||/^fe80/i.test(s))return null;const[a,c]=s.split('::'),f=x=>x?x.split(':'):[],A=f(a),Z=f(c),g=[...A,...c===undefined?[]:Array(8-A.length-Z.length).fill('0'),...Z];return g.length==8?g.flatMap(x=>[parseInt(x,16)>>8,parseInt(x,16)&255]):null}
-const b2ip=a=>a.length==4?a.join('.'):Array.from({length:8},(_,i)=>(a[i*2]<<8|a[i*2+1]).toString(16)).join(':');
-function pack(d){const g=r=>(d.sdp.match(r)||[])[1]||'',cs=[...d.sdp.matchAll(/a=candidate:\S+ \d+ udp \d+ (\S+) (\d+) typ (\w+)/g)].map(m=>{const b=ip2b(m[1]);return b&&{s:m[3]==='srflx'?0:m[3]==='relay'?1:b.length>4?2:3,c:bx([...b,m[2]>>8,m[2]&255])}}).filter(Boolean).sort((a,b)=>a.s-b.s).map(x=>x.c).filter((x,i,a)=>a.indexOf(x)==i).slice(0,3);
-if(!cs.some(x=>1)){const T={};for(const m of d.sdp.matchAll(/a=candidate:.* typ (\w+)/g))T[m[1]]=(T[m[1]]||0)+1;throw Error('tidak ada alamat jaringan yang bisa dipakai (ditemukan: '+(JSON.stringify(T)||'{}')+'). Buka di Chrome biasa (bukan browser dalam aplikasi chat), matikan VPN/penghemat data, lalu coba lagi.')}return d.type[0]+g(/a=ice-ufrag:(\S+)/)+'.'+g(/a=ice-pwd:(\S+)/)+'.'+bx(hx(g(/a=fingerprint:sha-256 (\S+)/)))+'.'+cs.join('.')}
-function unpack(v){const[h,pw,f,...c]=v.trim().split('.'),t=h[0];
-return{type:t==='o'?'offer':'answer',sdp:['v=0','o=- 1 2 IN IP4 127.0.0.1','s=-','t=0 0','a=group:BUNDLE 0','a=msid-semantic: WMS','m=application 9 UDP/DTLS/SCTP webrtc-datachannel','c=IN IP4 0.0.0.0','a=ice-ufrag:'+h.slice(1),'a=ice-pwd:'+pw,'a=fingerprint:sha-256 '+xh(xb(f)),'a=setup:'+(t==='o'?'actpass':'active'),'a=mid:0','a=sctp-port:5000','a=max-message-size:262144',...c.map((x,i)=>{const b=xb(x);return'a=candidate:'+(i+1)+' 1 udp '+(2130706431-i*256)+' '+b2ip(b.slice(0,-2))+' '+(b[b.length-2]<<8|b[b.length-1])+' typ host'}),'a=end-of-candidates',''].join('\r\n')}}
-async function pHost(){try{net.role=1;const pc=mkPC();await pc.setLocalDescription(await pc.createOffer());ps('Mengumpulkan jaringan...');await waitIce(pc);$('pc').value=pack(pc.localDescription);net.step=1;ps('1) SALIN kode ini, kirim ke lawan. 2) Tempel kode BALASAN di kotak ini, tekan LANJUT.')}catch(e){ps('Gagal: '+e.message)}}
-function pJoin(){net.role=2;net.step=2;$('pc').value='';ps('Tempel kode dari host di kotak, lalu tekan LANJUT.')}
-async function pNext(){const v=$('pc').value.trim();if(!v)return;try{
-if(net.step===1){await net.pc.setRemoteDescription(unpack(v));ps('Menyambung...')}
-else if(net.step===2){const pc=mkPC();await pc.setRemoteDescription(unpack(v));await pc.setLocalDescription(await pc.createAnswer());ps('Mengumpulkan jaringan...');await waitIce(pc);$('pc').value=pack(pc.localDescription);net.step=3;ps('SALIN kode balasan ini, kirim ke host, lalu tunggu tersambung.')}
-}catch(e){ps('Kode salah / gagal: '+e.message)}}
+/* ===== Firebase Realtime Database: isi FB dengan firebaseConfig dari proyek Firebase kamu ===== */
+const FB={apiKey:'AIzaSyDRycuJJAFz5cs0iiHX7SwBucrHWqC2oDY',authDomain:'boss-game-f6a0f.firebaseapp.com',databaseURL:'https://boss-game-f6a0f-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'boss-game-f6a0f',appId:'1:997994114393:web:208a234b06880ce6fdb048'};
+const ldJS=u=>new Promise((o,e)=>{const s=document.createElement('script');s.src=u;s.onload=o;s.onerror=()=>e(Error('gagal memuat Firebase'));document.head.appendChild(s)});
+let fbdb=null;async function fbInit(){if(fbdb)return fbdb;if(!/^https:/.test(FB.databaseURL))throw Error('config Firebase belum diisi (konstanta FB di kode)');
+if(!window.firebase){const b='https://www.gstatic.com/firebasejs/10.12.2/firebase-';await ldJS(b+'app-compat.js');await ldJS(b+'database-compat.js')}
+firebase.initializeApp(FB);return fbdb=firebase.database()}
+async function mkRoom(code,role){try{
+if(net.dc)try{net.dc.close()}catch(e){}net.dc=null;net.open=0;net.rm=null;net.role=role;ps('Menyambung ke server...');
+const R=(await fbInit()).ref('boss/rooms/'+code),me=role,ot=role===1?2:1,snap=await R.once('value');
+if(role===1){if(snap.child('p').exists())return 0;await R.set({p:{1:1}})}
+else{if(!snap.child('p/1').exists()){ps('Room tidak ditemukan.');return 1}if(snap.child('p/2').exists()){ps('Room penuh.');return 1}await R.child('p/2').set(1)}
+R.child('p/'+me).onDisconnect().remove();R.child('u/'+me).remove();R.child('ev/'+me).remove();
+let had=0,init=1;const E=R.child('ev/'+ot);
+R.child('p').on('value',s=>{const v=s.val()||{};if(v[1]&&v[2]){if(!had){had=1;net.open=1;net.rm=null;setLv(6);$('go').textContent='MULAI PVP';ps('TERHUBUNG! Pilih kelas, lalu salah satu tekan MULAI PVP.')}}
+else if(had){had=0;net.open=0;ps('Lawan keluar.');if(lv>5&&state==='play'&&!B.dead){B.hp=0;die()}}
+else if(role===1)ps('Kode room: '+code+'. Kirim ke teman, lalu tunggu tersambung.');else ps('Masuk room '+code+'. Menunggu...')});
+R.child('u/'+ot).on('value',s=>{const m=s.val();if(m)onMsg(m)});
+E.on('child_added',s=>{if(!init)onMsg(s.val())});E.once('value',()=>{init=0});
+net.dc={readyState:1,send(str){const m=JSON.parse(str);if(m.t==='u')R.child('u/'+me).set(m);else R.child('ev/'+me).push(m)},
+close(){this.readyState=0;R.child('p').off();R.child('u/'+ot).off();E.off();R.child('p/'+me).remove()}};
+return 1}catch(e){ps('Gagal: '+e.message);return 1}}
+async function pHost(){net.role=1;net.step=1;const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(let t=0;t<6;t++){let c='';for(let i=0;i<4;i++)c+=A[rnd()*A.length|0];$('pc').value=c;if(await mkRoom(c,1))break}}
+function pJoin(){net.role=2;net.step=2;if(net.dc)try{net.dc.close()}catch(e){}net.dc=null;net.open=0;$('pc').value='';ps('Ketik kode room 4 huruf dari teman, lalu tekan LANJUT.')}
+function pNext(){if(net.step!==2)return;const c=$('pc').value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(c)){ps('Kode harus 4 huruf/angka.');return}mkRoom(c,2)}
 $('pv').onclick=()=>{const q=$('pp').style;q.display=q.display==='flex'?'none':'flex';$('pv').blur()};
 $('px').onclick=()=>{$('pp').style.display='none'};$('ph').onclick=pHost;$('pg').onclick=pJoin;$('po').onclick=pNext;
 $('pk').onclick=()=>{$('pc').select();try{navigator.clipboard.writeText($('pc').value)}catch(e){document.execCommand('copy')}};
